@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing — Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1A24;--storm:#1A3048;--storm-mid:#2A4860;--bearing:#C08B20;--bearing-lt:#DBA835;--bearing-pale:#F0D580;--cream:#F3EDE2;--cream-dark:#E8DFCF;--cream-mid:#EDE6D8;--sage:#2E5240;--sage-mid:#3D6B54;--sage-lt:#4E8A6A;--text:#18282E;--text-mid:#486070;--text-light:#88A0AE;--white:#FDFAF4;--border:#D8D0C0;--border-lt:#EAE3D6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.65;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(243,237,226,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);transition:box-shadow 0.3s ease;}
+nav.scrolled{box-shadow:0 2px 32px rgba(12,26,36,0.08);}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:var(--text-mid);text-decoration:none;letter-spacing:0.16em;text-transform:uppercase;padding:0.5rem 1.2rem;display:block;transition:color 0.2s;position:relative;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.active{color:var(--bearing);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:1.2rem;right:1.2rem;height:1px;background:var(--bearing);}
+.nav-contact{background:var(--ink)!important;color:var(--cream)!important;}
+.nav-contact:hover{background:var(--storm)!important;}
+.nav-contact::after{display:none!important;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;display:block;}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2rem;cursor:pointer;border:none;transition:all 0.25s ease;}
+.btn-dark{background:var(--ink);color:var(--cream);}
+.btn-dark:hover{background:var(--storm);transform:translateY(-2px);}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.page-hero{background:var(--ink);padding:9rem 5rem 6rem;position:relative;overflow:hidden;min-height:52vh;display:flex;align-items:flex-end;}
+.hero-bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 75% 50%,rgba(42,72,96,0.55) 0%,transparent 70%),radial-gradient(ellipse 35% 55% at 15% 75%,rgba(46,82,64,0.25) 0%,transparent 60%);}
+.hero-meridian-line{position:absolute;top:0;bottom:0;right:28%;width:1px;background:linear-gradient(to bottom,transparent 10%,rgba(192,139,32,0.25) 50%,transparent 90%);}
+.page-hero-content{position:relative;z-index:2;max-width:680px;}
+.page-hero-title{font-family:'Libre Baskerville',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;color:var(--white);line-height:1.08;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.7s ease 0.4s forwards;}
+.page-hero-title em{font-style:italic;color:var(--bearing-lt);}
+.page-hero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.85;max-width:520px;opacity:0;animation:fadeUp 0.7s ease 0.6s forwards;}
+.page-hero .eyebrow{color:var(--bearing-lt);opacity:0;animation:fadeUp 0.6s ease 0.2s forwards;}
+
+/* WRITING SECTION */
+.writing-section{padding:5rem 5rem 7rem;background:var(--cream);}
+
+.substack-banner{background:var(--white);border:1px solid var(--border-lt);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem;gap:2rem;}
+.banner-text{font-size:0.92rem;color:var(--text-mid);font-weight:300;line-height:1.65;}
+.banner-text strong{color:var(--text);font-weight:500;}
+
+/* Article list */
+.articles{display:flex;flex-direction:column;}
+.article-row{display:grid;grid-template-columns:110px 1fr 48px;gap:2.5rem;align-items:center;padding:2.25rem 0;border-bottom:1px solid var(--border-lt);cursor:pointer;transition:all 0.2s ease;text-decoration:none;}
+.article-row:first-child{border-top:1px solid var(--border-lt);}
+.article-row:hover .article-title{color:var(--bearing);}
+.article-row:hover .article-arrow{transform:translateX(5px);color:var(--bearing);}
+.article-date{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--text-light);}
+.article-inner{}
+.article-topic{font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.35rem;}
+.article-title{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:700;color:var(--ink);line-height:1.3;transition:color 0.2s;}
+.article-arrow{font-size:1.1rem;color:var(--text-light);transition:all 0.2s ease;text-align:right;}
+
+/* Research methodology note */
+.research-note{margin-top:5rem;padding:3rem 3rem 3rem 3.5rem;background:var(--white);border-left:2px solid var(--bearing);position:relative;}
+.research-note-label{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;}
+.research-note-body{font-size:0.92rem;color:var(--text-mid);line-height:1.9;font-weight:300;}
+.research-note-body strong{color:var(--text);font-weight:500;}
+
+/* Series section */
+.series-section{padding:7rem 5rem;background:var(--white);}
+.series-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem;}
+.series-card{padding:2.5rem;border:1px solid var(--border-lt);transition:all 0.3s ease;position:relative;overflow:hidden;}
+.series-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--bearing);transition:height 0.35s ease;}
+.series-card:hover::before{height:100%;}
+.series-card:hover{border-color:var(--bearing-lt);}
+.series-tag{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;}
+.series-title{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:0.65rem;}
+.series-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.75;font-weight:300;}
+.series-count{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);}
+
+.site-footer{background:var(--ink);padding:2.5rem 5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-logo-text{font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;}
+.footer-logo-text span{color:var(--bearing);}
+.footer-nav{display:flex;gap:1.75rem;list-style:none;}
+.footer-nav a{font-size:0.68rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;font-family:'Outfit',sans-serif;}
+.footer-nav a:hover{color:var(--bearing-lt);}
+.footer-copy{text-align:right;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:rgba(255,255,255,0.15);line-height:1.6;}
+
+@media(max-width:960px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.page-hero,.writing-section,.series-section{padding-left:1.5rem!important;padding-right:1.5rem!important;}.article-row{grid-template-columns:1fr;gap:0.5rem;}.article-date,.article-arrow{display:none;}.substack-banner{flex-direction:column;align-items:flex-start;}.series-grid{grid-template-columns:1fr;}.site-footer{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}.footer-copy{text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="12.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="14" y1="1.5" x2="14" y2="26.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="1.5" y1="14" x2="26.5" y2="14" stroke="#C08B20" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <circle cx="14" cy="14" r="2" fill="#C08B20"/>
+    </svg>
+    <span class="nav-logo-text">Meridian</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="writing.html" class="active">Writing</a></li>
+    <li><a href="contact.html" class="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-meridian-line"></div>
+  <div class="page-hero-content">
+    <span class="eyebrow">Writing</span>
+    <h1 class="page-hero-title">From the<br><em>research desk.</em></h1>
+    <p class="page-hero-sub">Analysis, argument, and original research on global risk, institutional design, and the application of advanced technology to the world's most consequential problems.</p>
+  </div>
+</div>
+
+<section class="writing-section">
+
+  <div class="reveal">
+    <span class="eyebrow">Publications</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:3rem;">Two <em style="font-style:italic;color:var(--bearing);">venues.</em></h2>
+  </div>
+
+  <div class="substack-banner reveal" style="margin-bottom:1.5rem;">
+    <div class="banner-text"><strong>Foresight by Meridian</strong> — Long-form analysis, policy argument, and original research on global risk, institutional design, and applied technology.<br>Published on Substack under Mark Greenhalgh's byline.</div>
+    <a href="https://foresightbymeridian.substack.com/" target="_blank" class="btn btn-dark">Subscribe to Foresight</a>
+  </div>
+
+  <div class="substack-banner reveal">
+    <div class="banner-text"><strong>Wargames by Meridian</strong> — Published wargame scenarios, strategic narratives, and crisis simulations for defense, public health, and institutional preparedness.<br>Forthcoming 2026.</div>
+    <a href="#" class="btn btn-outline" style="opacity:0.5;cursor:not-allowed;">Coming Soon</a>
+  </div>
+
+  <div class="reveal" style="margin-top:4rem;">
+    <span class="eyebrow">Published Work — Foresight</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:3rem;">All <em style="font-style:italic;color:var(--bearing);">writing.</em></h2>
+  </div>
+
+  <div class="articles">
+
+    <a href="https://foresightbymeridian.substack.com/" target="_blank" class="article-row reveal">
+      <div class="article-date">Apr 2026</div>
+      <div class="article-inner">
+        <div class="article-topic">European Security · Nuclear Deterrence · France · NATO</div>
+        <div class="article-title">New York for Paris: The United States is a more complicated Military ally than Europe thought. Does France hold the solution?</div>
+      </div>
+      <div class="article-arrow">→</div>
+    </a>
+
+    <a href="https://foresightbymeridian.substack.com/" target="_blank" class="article-row reveal">
+      <div class="article-date">2025</div>
+      <div class="article-inner">
+        <div class="article-topic">Civil-Military Relations · AI Policy · Defense Technology</div>
+        <div class="article-title">The Feud Between Trump's Pentagon and Anthropic</div>
+      </div>
+      <div class="article-arrow">→</div>
+    </a>
+
+    <a href="https://foresightbymeridian.substack.com/" target="_blank" class="article-row reveal">
+      <div class="article-date">2025</div>
+      <div class="article-inner">
+        <div class="article-topic">Institutional Design · Homeland Security · Centralization</div>
+        <div class="article-title">How Homeland Security Became So Centralized</div>
+      </div>
+      <div class="article-arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="research-note reveal">
+    <div class="research-note-label">A Note on Method</div>
+    <p class="research-note-body">All Meridian writing is based on open-source analysis, publicly available data, and original synthesis. <strong>Where sources are cited, they are named. Where positions are taken, the reasoning is made explicit.</strong> Meridian does not publish anonymously, does not accept undisclosed funding for research outputs, and does not produce advocacy dressed as analysis. The standard is the same one applied to the information environment through Cronkite: valid, reliable, valuable, and transparent.</p>
+  </div>
+
+</section>
+
+<!-- SERIES -->
+<section class="series-section">
+  <div class="reveal">
+    <span class="eyebrow">Research Series</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">Ongoing <em style="font-style:italic;color:var(--bearing);">threads.</em></h2>
+  </div>
+  <div class="series-grid">
+    <div class="series-card reveal d1">
+      <div class="series-tag">Series · European Security</div>
+      <div class="series-title">The Architecture of European Defense</div>
+      <div class="series-desc">How Europe is rearming, who is leading it, and what the French nuclear question means for the continent's strategic future. Examines the institutional, doctrinal, and industrial dimensions of European military sovereignty.</div>
+      <div class="series-count">1 published · ongoing</div>
+    </div>
+    <div class="series-card reveal d2">
+      <div class="series-tag">Series · AI & Governance</div>
+      <div class="series-title">Technology, Power, and Accountability</div>
+      <div class="series-desc">Examining the intersection of advanced AI with civil-military relations, defense procurement, and institutional governance. Who controls these systems, under what authority, and to what end.</div>
+      <div class="series-count">1 published · ongoing</div>
+    </div>
+    <div class="series-card reveal d1">
+      <div class="series-tag">Series · Institutional Design</div>
+      <div class="series-title">When Systems Fail and How to Fix Them</div>
+      <div class="series-desc">Analysis of institutional failure modes — centralization, mission creep, accountability gaps — and what better institutional design looks like in the context of modern global risk. Madisonian framework applied to contemporary challenges.</div>
+      <div class="series-count">1 published · ongoing</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="index.html" class="footer-logo-text">Meridian<span>.</span></a>
+  <ul class="footer-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="doctrine.html">Doctrine</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Meridian<br>All rights reserved</div>
+</footer>
+
+<div style="background:var(--ink);padding:1.5rem 5rem;border-top:1px solid rgba(255,255,255,0.05);">
+  <p style="font-family:'Space Mono',monospace;font-size:0.55rem;line-height:1.8;letter-spacing:0.04em;color:rgba(255,255,255,0.32);max-width:1100px;">
+    Meridian is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </p>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>30);});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow — Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1A24;--storm:#1A3048;--bearing:#C08B20;--bearing-lt:#DBA835;--cream:#F3EDE2;--sage:#2E5240;--sage-lt:#4E8A6A;--text:#18282E;--text-mid:#486070;--text-light:#88A0AE;--white:#FDFAF4;--border:#D8D0C0;--border-lt:#EAE3D6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.65;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(243,237,226,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);transition:box-shadow 0.3s ease;}
+nav.scrolled{box-shadow:0 2px 32px rgba(12,26,36,0.08);}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:var(--text-mid);text-decoration:none;letter-spacing:0.16em;text-transform:uppercase;padding:0.5rem 1.2rem;display:block;transition:color 0.2s;position:relative;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.active{color:var(--bearing);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:1.2rem;right:1.2rem;height:1px;background:var(--bearing);}
+.nav-contact{background:var(--ink)!important;color:var(--cream)!important;}
+.nav-contact:hover{background:var(--storm)!important;}
+.nav-contact::after{display:none!important;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;display:block;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* HERO */
+.product-hero{background:var(--ink);min-height:65vh;display:grid;grid-template-columns:1fr 1fr;padding-top:5rem;position:relative;overflow:hidden;}
+.hero-left{padding:7rem 4rem 6rem 5rem;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;}
+.hero-back{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:2rem;transition:color 0.2s;opacity:0;animation:fadeUp 0.5s ease 0.1s forwards;}
+.hero-back:hover{color:var(--bearing-lt);}
+.hero-product-label{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing-lt);margin-bottom:1rem;opacity:0;animation:fadeUp 0.6s ease 0.2s forwards;}
+.hero-name{font-family:'Libre Baskerville',serif;font-size:clamp(3.5rem,7vw,6.5rem);font-weight:700;color:var(--white);line-height:0.95;letter-spacing:-0.02em;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s ease 0.35s forwards;}
+.hero-tagline{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-style:italic;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:2.5rem;max-width:440px;opacity:0;animation:fadeUp 0.6s ease 0.5s forwards;}
+.hero-status{display:flex;align-items:center;gap:0.6rem;opacity:0;animation:fadeUp 0.6s ease 0.65s forwards;}
+.pip-dev{width:8px;height:8px;border-radius:50%;background:var(--bearing);flex-shrink:0;}
+.hero-status-text{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 6rem 3rem;opacity:0;animation:fadeIn 1s ease 0.7s forwards;}
+
+/* Threat monitor display */
+.threat-display{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;}
+.threat-display::before{content:'Live Feed &mdash; Simulated';position:absolute;top:-0.6rem;left:1.5rem;background:var(--ink);padding:0 0.75rem;font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.threat-item{display:flex;gap:1rem;align-items:flex-start;padding:0.85rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.threat-item:last-child{border-bottom:none;padding-bottom:0;}
+.threat-level{flex-shrink:0;width:8px;height:8px;border-radius:50%;margin-top:5px;}
+.threat-level.high{background:#E55353;}
+.threat-level.med{background:var(--bearing);}
+.threat-level.low{background:var(--sage-lt);}
+.threat-body{}
+.threat-type{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.2rem;}
+.threat-title{font-size:0.82rem;color:rgba(255,255,255,0.7);line-height:1.4;font-weight:400;}
+.threat-meta{font-size:0.68rem;color:rgba(255,255,255,0.3);margin-top:0.2rem;}
+
+/* OVERVIEW */
+.overview-section{padding:7rem 5rem;background:var(--white);display:grid;grid-template-columns:1fr 1.1fr;gap:7rem;align-items:start;}
+.overview-lead{font-family:'Libre Baskerville',serif;font-size:1.35rem;font-style:italic;color:var(--ink);line-height:1.6;border-left:2px solid var(--bearing);padding-left:1.75rem;margin-bottom:2rem;}
+.overview-body p{font-size:0.95rem;color:var(--text-mid);line-height:1.9;font-weight:300;margin-bottom:1.1rem;}
+.overview-body p strong{color:var(--text);font-weight:500;}
+.overview-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;}
+.overview-title em{font-style:italic;color:var(--bearing);}
+
+/* THREAT CATEGORIES */
+.threats-section{padding:7rem 5rem;background:var(--cream);}
+.threats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.threat-card{background:var(--white);padding:2.5rem;border-bottom:3px solid transparent;transition:all 0.3s ease;}
+.threat-card:hover{border-bottom-color:var(--bearing);transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,36,0.08);}
+.tc-label{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;}
+.tc-title{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:0.65rem;line-height:1.3;}
+.tc-body{font-size:0.85rem;color:var(--text-mid);line-height:1.8;font-weight:300;}
+.tc-examples{margin-top:1rem;display:flex;flex-direction:column;gap:0.35rem;}
+.tc-ex{font-size:0.75rem;color:var(--text-light);padding-left:0.85rem;position:relative;}
+.tc-ex::before{content:'&mdash;';position:absolute;left:0;color:var(--bearing);}
+
+/* METHODOLOGY */
+.method-section{padding:7rem 5rem;background:var(--white);}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:4rem;}
+.method-block{padding:2.5rem;border:1px solid var(--border-lt);}
+.method-num{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bearing);margin-bottom:1rem;}
+.method-title{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:0.75rem;}
+.method-body{font-size:0.88rem;color:var(--text-mid);line-height:1.85;font-weight:300;}
+
+/* NAMESAKE */
+.namesake-section{padding:7rem 5rem;background:var(--ink);}
+.namesake-section .eyebrow{color:var(--bearing-lt);}
+.namesake-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:3.5rem;}
+.namesake-quote{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-style:italic;color:rgba(255,255,255,0.75);line-height:1.55;padding-left:2rem;border-left:2px solid var(--bearing);}
+.namesake-cite{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--bearing-lt);}
+.namesake-body p{font-size:0.92rem;color:rgba(255,255,255,0.45);line-height:1.9;font-weight:300;margin-bottom:1rem;}
+.namesake-body p strong{color:rgba(255,255,255,0.7);font-weight:500;}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2rem;cursor:pointer;border:none;transition:all 0.25s ease;}
+.btn-dark{background:var(--ink);color:var(--cream);}
+.btn-dark:hover{background:var(--storm);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--cream);}
+
+.other-section{padding:5rem 5rem 7rem;background:var(--cream);}
+.other-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.other-card{padding:2.5rem;border:1px solid var(--border-lt);text-decoration:none;display:block;transition:all 0.3s ease;}
+.other-card:hover{border-color:var(--bearing);transform:translateY(-3px);}
+.other-tag{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.75rem;}
+.other-name{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;}
+.other-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.7;font-weight:300;}
+
+.site-footer{background:var(--ink);padding:2.5rem 5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;border-top:1px solid rgba(255,255,255,0.05);}
+.fl{font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;}
+.fl span{color:var(--bearing);}
+.fn{display:flex;gap:1.75rem;list-style:none;}
+.fn a{font-size:0.68rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;font-family:'Outfit',sans-serif;}
+.fn a:hover{color:var(--bearing-lt);}
+.fc{text-align:right;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:rgba(255,255,255,0.15);line-height:1.6;}
+
+@media(max-width:960px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.product-hero{grid-template-columns:1fr;}.hero-left{padding:8rem 1.5rem 3rem;}.hero-right{padding:3rem 1.5rem;}.overview-section,.threats-section,.method-section,.namesake-section,.other-section{padding-left:1.5rem!important;padding-right:1.5rem!important;}.overview-section,.namesake-grid{grid-template-columns:1fr;gap:3rem;}.threats-grid,.method-grid,.other-grid{grid-template-columns:1fr;}.site-footer{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}.fc{text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="12.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="14" y1="1.5" x2="14" y2="26.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="1.5" y1="14" x2="26.5" y2="14" stroke="#C08B20" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <circle cx="14" cy="14" r="2" fill="#C08B20"/>
+    </svg>
+    <span class="nav-logo-text">Meridian</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="contact.html" class="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="product-hero">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 60%,rgba(27,48,72,0.6) 0%,transparent 70%);z-index:1;pointer-events:none;"></div>
+  <div class="hero-left">
+    <a href="projects.html" class="hero-back">&#8592; All Projects</a>
+    <div class="hero-product-label">Meridian &middot; Open-Source Threat Surveillance</div>
+    <h1 class="hero-name">Snow</h1>
+    <p class="hero-tagline">The information needed to anticipate most global threats is already public. Snow finds it before the crisis does.</p>
+    <div class="hero-status">
+      <div class="pip-dev"></div>
+      <span class="hero-status-text">Active &middot; Beta &middot; Live Ingestion &middot; Infectious Disease &middot; CBRN &middot; Humanitarian</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="position:relative;z-index:2;">
+      <div class="threat-display">
+        <div class="threat-item">
+          <div class="threat-level high"></div>
+          <div class="threat-body">
+            <div class="threat-type">Infectious Disease &middot; High Signal</div>
+            <div class="threat-title">Unusual pneumonia cluster reported across 3 provinces &mdash; 14 sources, 6 languages</div>
+            <div class="threat-meta">Detected 18h before WHO advisory &middot; Southeast Asia</div>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-level med"></div>
+          <div class="threat-body">
+            <div class="threat-type">Humanitarian &middot; Medium Signal</div>
+            <div class="threat-title">Aid convoy access denied for 4th consecutive week &mdash; escalating coverage pattern</div>
+            <div class="threat-meta">27 articles across 11 outlets &middot; Horn of Africa</div>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-level low"></div>
+          <div class="threat-body">
+            <div class="threat-type">CBRN &middot; Monitoring</div>
+            <div class="threat-title">Industrial facility evacuation reports &mdash; chemical odor, authorities investigating</div>
+            <div class="threat-meta">Early watch &middot; Eastern Europe &middot; Unconfirmed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview-section">
+  <div class="reveal">
+    <span class="eyebrow">Overview</span>
+    <p class="overview-lead">John Snow mapped the 1854 Broad Street cholera outbreak without germ theory, without a microscope, and without classified intelligence. He read what was publicly visible and drew the right conclusion in time to act.</p>
+    <a href="contact.html" class="btn btn-dark">Get Early Access</a>
+  </div>
+  <div class="overview-body reveal d1">
+    <h2 class="overview-title">The signal was always<br><em>there. Snow finds it.</em></h2>
+    <p>Snow is an AI-driven open-source intelligence tool that monitors global news and media feeds to detect and track non-traditional combat threats &mdash; infectious disease outbreaks, CBRN incidents, humanitarian crises, and civil unrest &mdash; before they escalate beyond the point where institutional response can be preventive rather than reactive.</p>
+    <p>The architecture is built on a principle proven in 1854: <strong>the information required to anticipate most global threats is already publicly available.</strong> It appears in local news coverage, regional health reports, social media posts from affected communities, NGO field updates, and government communications. The challenge is not access &mdash; it is signal extraction at speed and scale.</p>
+    <p>Snow reads across languages, sources, and geographies simultaneously. It identifies <strong>anomalous patterns</strong> &mdash; clustering coverage, escalating source counts, geographic spread, terminology shifts &mdash; and surfaces them as structured threat signals before the volume of coverage triggers traditional institutional alarm mechanisms.</p>
+  </div>
+</section>
+
+<!-- THREAT CATEGORIES -->
+<section class="threats-section">
+  <div class="reveal">
+    <span class="eyebrow">Threat Categories</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">Non-traditional<br><em style="font-style:italic;color:var(--bearing);">combat threats.</em></h2>
+  </div>
+  <div class="threats-grid">
+    <div class="threat-card reveal d1">
+      <div class="tc-label">Category 01</div>
+      <div class="tc-title">Infectious Disease &amp; Pandemic Risk</div>
+      <div class="tc-body">Detection of unusual disease clustering, novel pathogen reports, antimicrobial resistance trends, and outbreak escalation signals before formal health authority notification. Built for the pre-alert window where early action matters most.</div>
+      <div class="tc-examples">
+        <div class="tc-ex">Unusual pneumonia clusters in regional media</div>
+        <div class="tc-ex">Antimicrobial resistance escalation signals</div>
+        <div class="tc-ex">Zoonotic spillover early indicators</div>
+      </div>
+    </div>
+    <div class="threat-card reveal d2">
+      <div class="tc-label">Category 02</div>
+      <div class="tc-title">CBRN Incidents &amp; Hazards</div>
+      <div class="tc-body">Monitoring for chemical, biological, radiological, and nuclear threat signals in open-source reporting &mdash; industrial accidents, evacuation reports, unexplained casualties, and regulatory anomalies that may precede or accompany CBRN events.</div>
+      <div class="tc-examples">
+        <div class="tc-ex">Industrial facility evacuation patterns</div>
+        <div class="tc-ex">Unexplained mass casualty reporting</div>
+        <div class="tc-ex">Regulatory and environmental anomalies</div>
+      </div>
+    </div>
+    <div class="threat-card reveal d3">
+      <div class="tc-label">Category 03</div>
+      <div class="tc-title">Humanitarian Crises &amp; Displacement</div>
+      <div class="tc-body">Early detection of escalating humanitarian situations &mdash; aid access denial, displacement acceleration, food insecurity signals, and civilian protection deterioration &mdash; before crises reach the scale that overwhelms institutional response capacity.</div>
+      <div class="tc-examples">
+        <div class="tc-ex">Aid access denial escalation patterns</div>
+        <div class="tc-ex">Displacement corridor monitoring</div>
+        <div class="tc-ex">Food insecurity leading indicators</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="method-section">
+  <div class="reveal">
+    <span class="eyebrow">Methodology</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">Open source.<br><em style="font-style:italic;color:var(--bearing);">Rigorous signal.</em></h2>
+  </div>
+  <div class="method-grid">
+    <div class="method-block reveal d1">
+      <div class="method-num">01 &mdash; Ingestion</div>
+      <div class="method-title">Multi-source, Multi-language Feed Aggregation</div>
+      <div class="method-body">Snow ingests news feeds, government communications, NGO reports, academic pre-prints, and social media signals across dozens of languages simultaneously. No classified sources. No proprietary data. Everything Snow knows is publicly available to anyone who reads fast enough.</div>
+    </div>
+    <div class="method-block reveal d2">
+      <div class="method-num">02 &mdash; Detection</div>
+      <div class="method-title">Anomalous Pattern Recognition</div>
+      <div class="method-body">AI models identify anomalous patterns in coverage volume, geographic clustering, source diversity, temporal acceleration, and terminology shifts. The signal is not any single report &mdash; it is the pattern of reports across sources and time.</div>
+    </div>
+    <div class="method-block reveal d1">
+      <div class="method-num">03 &mdash; Classification</div>
+      <div class="method-title">Threat Typing and Severity Assessment</div>
+      <div class="method-body">Detected signals are classified by threat category and severity level. Snow distinguishes between noise, monitoring-level signals, and actionable threat indicators &mdash; reducing false positive burden on analysts while ensuring genuine signals surface.</div>
+    </div>
+    <div class="method-block reveal d2">
+      <div class="method-num">04 &mdash; Output</div>
+      <div class="method-title">Structured Intelligence Products</div>
+      <div class="method-body">Snow outputs structured threat signals with source attribution, geographic context, and confidence levels. Designed for integration with existing institutional workflows &mdash; not a replacement for human analyst judgment, but a force multiplier for the analyst's attention.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAMESAKE -->
+<section class="namesake-section">
+  <span class="eyebrow reveal">Named For</span>
+  <div class="namesake-grid">
+    <div class="reveal">
+      <p class="namesake-quote">"I feel confident that restricting the use of the pump in Broad Street... will have a great effect in diminishing the calamity."</p>
+      <p class="namesake-cite">John Snow, letter to the Board of Guardians, 1854</p>
+    </div>
+    <div class="namesake-body reveal d1">
+      <p>In August 1854, cholera swept through the Soho district of London. The prevailing theory was miasma &mdash; that the disease spread through bad air. <strong>John Snow disagreed.</strong> Using nothing but door-to-door interviews, local records, and a map of Broad Street, he identified the Broad Street pump as the source and persuaded authorities to remove its handle.</p>
+      <p>He had no microscope. He had no germ theory. He had <strong>public information, rigorous pattern recognition, and the clarity to act on what the data showed</strong> rather than what the prevailing theory predicted.</p>
+      <p>Snow the product is named for that methodology. The information needed to anticipate most global threats is already public. It requires the right instruments to read it in time, and the institutional courage to act on what those instruments reveal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="other-section">
+  <div class="reveal">
+    <span class="eyebrow">Also from Meridian</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--ink);line-height:1.15;">The <em style="font-style:italic;color:var(--bearing);">full portfolio.</em></h2>
+  </div>
+  <div class="other-grid">
+    <a href="cronkite.html" class="other-card reveal d1">
+      <div class="other-tag">Epistemic Infrastructure</div>
+      <div class="other-name">Cronkite</div>
+      <div class="other-desc">Real-time epistemic scoring for any web content. Five-model AI ensemble. Crowdsourced domain trust database. The ambient immune system the information environment never had.</div>
+    </a>
+    <a href="marshall.html" class="other-card reveal d2">
+      <div class="other-tag">Country Risk Intelligence</div>
+      <div class="other-name">Marshall</div>
+      <div class="other-desc">Living country risk scores across a structured global risk taxonomy. Updated continuously. Built for policy makers, NGOs, researchers, and institutional decision-makers.</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="index.html" class="fl">Meridian<span>.</span></a>
+  <ul class="fn">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="doctrine.html">Doctrine</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="fc">&#169; 2026 Meridian<br>All rights reserved</div>
+</footer>
+
+<div style="background:var(--ink);padding:1.5rem 5rem;border-top:1px solid rgba(255,255,255,0.05);">
+  <p style="font-family:'Space Mono',monospace;font-size:0.55rem;line-height:1.8;letter-spacing:0.04em;color:rgba(255,255,255,0.32);max-width:1100px;">
+    Meridian is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </p>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>30);});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

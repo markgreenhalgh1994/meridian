@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1A24;--storm:#1A3048;--storm-mid:#2A4860;--bearing:#C08B20;--bearing-lt:#DBA835;--bearing-pale:#F0D580;--cream:#F3EDE2;--cream-dark:#E8DFCF;--cream-mid:#EDE6D8;--sage:#2E5240;--sage-mid:#3D6B54;--sage-lt:#4E8A6A;--text:#18282E;--text-mid:#486070;--text-light:#88A0AE;--white:#FDFAF4;--border:#D8D0C0;--border-lt:#EAE3D6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.65;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(243,237,226,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);transition:box-shadow 0.3s ease;}
+nav.scrolled{box-shadow:0 2px 32px rgba(12,26,36,0.08);}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:var(--text-mid);text-decoration:none;letter-spacing:0.16em;text-transform:uppercase;padding:0.5rem 1.2rem;display:block;transition:color 0.2s;position:relative;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.active{color:var(--bearing);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:1.2rem;right:1.2rem;height:1px;background:var(--bearing);}
+.nav-contact{background:var(--ink)!important;color:var(--cream)!important;}
+.nav-contact:hover{background:var(--storm)!important;}
+.nav-contact::after{display:none!important;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;display:block;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.page-hero{background:var(--ink);padding:9rem 5rem 6rem;position:relative;overflow:hidden;min-height:50vh;display:flex;align-items:flex-end;}
+.hero-bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 75% 50%,rgba(42,72,96,0.55) 0%,transparent 70%),radial-gradient(ellipse 35% 55% at 15% 75%,rgba(46,82,64,0.25) 0%,transparent 60%);}
+.hero-meridian-line{position:absolute;top:0;bottom:0;right:28%;width:1px;background:linear-gradient(to bottom,transparent 10%,rgba(192,139,32,0.25) 50%,transparent 90%);}
+.page-hero-content{position:relative;z-index:2;max-width:680px;}
+.page-hero-title{font-family:'Libre Baskerville',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;color:var(--white);line-height:1.08;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.7s ease 0.4s forwards;}
+.page-hero-title em{font-style:italic;color:var(--bearing-lt);}
+.page-hero-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.85;max-width:520px;opacity:0;animation:fadeUp 0.7s ease 0.6s forwards;}
+.page-hero .eyebrow{color:var(--bearing-lt);opacity:0;animation:fadeUp 0.6s ease 0.2s forwards;}
+
+/* CONTACT SECTION */
+.contact-section{padding:7rem 5rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:start;}
+
+.contact-lead{font-family:'Libre Baskerville',serif;font-size:1.3rem;font-style:italic;font-weight:400;color:var(--ink);line-height:1.65;border-left:2px solid var(--bearing);padding-left:1.75rem;margin-bottom:2.5rem;}
+
+.channels{display:flex;flex-direction:column;}
+.channel{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border-lt);text-decoration:none;transition:all 0.2s ease;}
+.channel:first-child{border-top:1px solid var(--border-lt);}
+.channel:hover .channel-label{color:var(--bearing);}
+.channel-icon{width:42px;height:42px;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;border:1px solid var(--border-lt);color:var(--text-mid);}
+.channel-meta{}
+.channel-type{font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.2rem;}
+.channel-label{font-size:0.92rem;font-weight:500;color:var(--text);transition:color 0.2s;}
+
+/* FORM */
+.contact-form{background:var(--white);padding:3.5rem;}
+.form-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.form-group{margin-bottom:1.5rem;}
+.form-label{display:block;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.5rem;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--cream);border:1px solid var(--border);padding:0.85rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--text);font-weight:300;outline:none;transition:border-color 0.2s ease,background 0.2s ease;appearance:none;border-radius:0;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--bearing);background:var(--white);}
+.form-textarea{resize:vertical;min-height:140px;}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2388A0AE' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer;}
+.form-submit{width:100%;background:var(--ink);color:var(--cream);border:none;padding:1rem 2rem;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.25s ease;display:flex;align-items:center;justify-content:center;gap:0.75rem;}
+.form-submit:hover{background:var(--storm);transform:translateY(-2px);box-shadow:0 8px 24px rgba(12,26,36,0.2);}
+.form-note{margin-top:1rem;font-size:0.75rem;color:var(--text-light);font-weight:300;line-height:1.6;text-align:center;}
+
+/* INQUIRY TYPES */
+.inquiry-section{padding:5rem 5rem 7rem;background:var(--white);}
+.inquiry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.inquiry-card{padding:2rem;border:1px solid var(--border-lt);transition:all 0.3s ease;}
+.inquiry-card:hover{border-color:var(--bearing);transform:translateY(-3px);}
+.inquiry-type{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.75rem;}
+.inquiry-title{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;line-height:1.25;}
+.inquiry-desc{font-size:0.82rem;color:var(--text-mid);line-height:1.7;font-weight:300;}
+
+.site-footer{background:var(--ink);padding:2.5rem 5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-logo-text{font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;}
+.footer-logo-text span{color:var(--bearing);}
+.footer-nav{display:flex;gap:1.75rem;list-style:none;}
+.footer-nav a{font-size:0.68rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;font-family:'Outfit',sans-serif;}
+.footer-nav a:hover{color:var(--bearing-lt);}
+.footer-copy{text-align:right;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:rgba(255,255,255,0.15);line-height:1.6;}
+
+@media(max-width:960px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.page-hero,.contact-section,.inquiry-section{padding-left:1.5rem!important;padding-right:1.5rem!important;}.contact-section{grid-template-columns:1fr;gap:3rem;}.form-row{grid-template-columns:1fr;}.inquiry-grid{grid-template-columns:1fr;}.site-footer{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}.footer-copy{text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="12.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="14" y1="1.5" x2="14" y2="26.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="1.5" y1="14" x2="26.5" y2="14" stroke="#C08B20" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <circle cx="14" cy="14" r="2" fill="#C08B20"/>
+    </svg>
+    <span class="nav-logo-text">Meridian</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="contact.html" class="nav-contact active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-meridian-line"></div>
+  <div class="page-hero-content">
+    <span class="eyebrow">Contact</span>
+    <h1 class="page-hero-title">Let's work<br><em>together.</em></h1>
+    <p class="page-hero-sub">Research collaborations, advisory engagements, press and media, and partnership proposals. If your work intersects with Meridian's mission, we want to hear from you.</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="reveal">
+    <span class="eyebrow">Get in Touch</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;">Open to the <em style="font-style:italic;color:var(--bearing);">right conversations.</em></h2>
+    <p class="contact-lead">Meridian works with governments, institutions, researchers, journalists, and organizations that take global risk seriously. Across defense, humanitarian, academic, and policy contexts.</p>
+
+    <div class="channels">
+      <a href="mailto:markgreenhalgh1994@gmail.com" class="channel">
+        <div class="channel-icon">✉</div>
+        <div class="channel-meta">
+          <div class="channel-type">Primary Contact</div>
+          <div class="channel-label">markgreenhalgh1994@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://foresightbymeridian.substack.com/" target="_blank" class="channel">
+        <div class="channel-icon" style="font-size:0.85rem;font-weight:700;font-family:'Libre Baskerville',serif;">S</div>
+        <div class="channel-meta">
+          <div class="channel-type">Research · Substack</div>
+          <div class="channel-label">Foresight by Meridian</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form reveal d1">
+    <div class="form-title">What to Include</div>
+    <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.85;font-weight:300;margin-bottom:1.5rem;">A short note on how to make first contact useful. Not required — just helpful.</p>
+    <div style="border-top:1px solid var(--border-lt);padding-top:1.5rem;margin-top:0.5rem;">
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.5rem;">01 &mdash; Who you are</div>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.7;font-weight:300;margin-bottom:1.5rem;">Your name, organization, and the work you do. A sentence is enough.</p>
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.5rem;">02 &mdash; Why you're writing</div>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.7;font-weight:300;margin-bottom:1.5rem;">Research collaboration, advisory engagement, press inquiry, partnership proposal, API access &mdash; or something we haven't anticipated.</p>
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.5rem;">03 &mdash; What you need</div>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.7;font-weight:300;margin-bottom:0;">A specific question, a proposal, or simply an introduction. The clearer the ask, the faster the useful reply.</p>
+    </div>
+    <p style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-lt);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);">A web contact form is forthcoming. Until then, email is the channel.</p>
+  </div>
+</section>
+
+<!-- INQUIRY TYPES -->
+<section class="inquiry-section">
+  <div class="reveal">
+    <span class="eyebrow">How Meridian Engages</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">The right <em style="font-style:italic;color:var(--bearing);">conversations.</em></h2>
+  </div>
+  <div class="inquiry-grid">
+    <div class="inquiry-card reveal d1">
+      <div class="inquiry-type">Research</div>
+      <div class="inquiry-title">Collaboration &amp; Joint Research</div>
+      <div class="inquiry-desc">Co-authorship, data sharing, and joint analysis on global risk topics. Academic institutions, think tanks, and independent researchers welcome.</div>
+    </div>
+    <div class="inquiry-card reveal d2">
+      <div class="inquiry-type">Technology</div>
+      <div class="inquiry-title">Cronkite &amp; API Access</div>
+      <div class="inquiry-desc">API access, institutional licensing, platform integration, and early access for journalists, researchers, and defense/intelligence analysts.</div>
+    </div>
+    <div class="inquiry-card reveal d1">
+      <div class="inquiry-type">Advisory</div>
+      <div class="inquiry-title">Institutional Risk Governance</div>
+      <div class="inquiry-desc">Scoped advisory engagements for governments, international organizations, NGOs, and civil society on global risk assessment and mitigation strategy.</div>
+    </div>
+    <div class="inquiry-card reveal d2">
+      <div class="inquiry-type">Press &amp; Media</div>
+      <div class="inquiry-title">Media Inquiries &amp; Commentary</div>
+      <div class="inquiry-desc">Available for comment on European security, nuclear deterrence, AI governance, civil-military relations, and global risk. Background and on-record.</div>
+    </div>
+    <div class="inquiry-card reveal d1">
+      <div class="inquiry-type">Events</div>
+      <div class="inquiry-title">Speaking &amp; Conferences</div>
+      <div class="inquiry-desc">Available for conferences, briefings, panels, and workshops on Meridian's research areas. Defense, academic, policy, and humanitarian contexts.</div>
+    </div>
+    <div class="inquiry-card reveal d2">
+      <div class="inquiry-type">Partnership</div>
+      <div class="inquiry-title">Strategic Partnerships</div>
+      <div class="inquiry-desc">Long-term collaborations with organizations aligned with Meridian's mission. Technology companies, foundations, international organizations, and research institutions.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="index.html" class="footer-logo-text">Meridian<span>.</span></a>
+  <ul class="footer-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="doctrine.html">Doctrine</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Meridian<br>All rights reserved</div>
+</footer>
+
+<div style="background:var(--ink);padding:1.5rem 5rem;border-top:1px solid rgba(255,255,255,0.05);">
+  <p style="font-family:'Space Mono',monospace;font-size:0.55rem;line-height:1.8;letter-spacing:0.04em;color:rgba(255,255,255,0.32);max-width:1100px;">
+    Meridian is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </p>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>30);});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

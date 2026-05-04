@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wargames — Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1A24;--storm:#1A3048;--bearing:#C08B20;--bearing-lt:#DBA835;--cream:#F3EDE2;--sage:#2E5240;--sage-lt:#4E8A6A;--text:#18282E;--text-mid:#486070;--text-light:#88A0AE;--white:#FDFAF4;--border:#D8D0C0;--border-lt:#EAE3D6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.65;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(243,237,226,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);transition:box-shadow 0.3s ease;}
+nav.scrolled{box-shadow:0 2px 32px rgba(12,26,36,0.08);}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:var(--text-mid);text-decoration:none;letter-spacing:0.16em;text-transform:uppercase;padding:0.5rem 1.2rem;display:block;transition:color 0.2s;position:relative;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.active{color:var(--bearing);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:1.2rem;right:1.2rem;height:1px;background:var(--bearing);}
+.nav-contact{background:var(--ink)!important;color:var(--cream)!important;}
+.nav-contact:hover{background:var(--storm)!important;}
+.nav-contact::after{display:none!important;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;display:block;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* HERO */
+.product-hero{background:var(--ink);min-height:65vh;display:grid;grid-template-columns:1fr 1fr;padding-top:5rem;position:relative;overflow:hidden;}
+.hero-left{padding:7rem 4rem 6rem 5rem;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;}
+.hero-back{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:2rem;transition:color 0.2s;opacity:0;animation:fadeUp 0.5s ease 0.1s forwards;}
+.hero-back:hover{color:var(--bearing-lt);}
+.hero-product-label{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing-lt);margin-bottom:1rem;opacity:0;animation:fadeUp 0.6s ease 0.2s forwards;}
+.hero-name{font-family:'Libre Baskerville',serif;font-size:clamp(3.5rem,7vw,6.5rem);font-weight:700;color:var(--white);line-height:0.95;letter-spacing:-0.02em;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s ease 0.35s forwards;}
+.hero-tagline{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-style:italic;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:2.5rem;max-width:440px;opacity:0;animation:fadeUp 0.6s ease 0.5s forwards;}
+.hero-status{display:flex;align-items:center;gap:0.6rem;opacity:0;animation:fadeUp 0.6s ease 0.65s forwards;}
+.pip-dev{width:8px;height:8px;border-radius:50%;background:var(--bearing);flex-shrink:0;}
+.hero-status-text{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 6rem 3rem;opacity:0;animation:fadeIn 1s ease 0.7s forwards;}
+
+/* Exercise preview display */
+.exercise-display{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;}
+.exercise-display::before{content:'Exercise Preview — Simulated';position:absolute;top:-0.6rem;left:1.5rem;background:var(--ink);padding:0 0.75rem;font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.exercise-item{padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.exercise-item:last-child{border-bottom:none;padding-bottom:0;}
+.exercise-label{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.3rem;}
+.exercise-title{font-size:0.82rem;color:rgba(255,255,255,0.7);line-height:1.4;font-weight:400;}
+
+/* OVERVIEW */
+.overview-section{padding:7rem 5rem;background:var(--white);display:grid;grid-template-columns:1fr 1.1fr;gap:7rem;align-items:start;}
+.overview-lead{font-family:'Libre Baskerville',serif;font-size:1.35rem;font-style:italic;color:var(--ink);line-height:1.6;border-left:2px solid var(--bearing);padding-left:1.75rem;margin-bottom:2rem;}
+.overview-body p{font-size:0.95rem;color:var(--text-mid);line-height:1.9;font-weight:300;margin-bottom:1.1rem;}
+.overview-body p strong{color:var(--text);font-weight:500;}
+.overview-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;}
+.overview-title em{font-style:italic;color:var(--bearing);}
+
+/* CUSTOMERS */
+.customers-section{padding:7rem 5rem;background:var(--cream);}
+.customers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.customer-card{background:var(--white);padding:2.5rem;border-bottom:3px solid transparent;transition:all 0.3s ease;}
+.customer-card:hover{border-bottom-color:var(--bearing);transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,36,0.08);}
+.cc-label{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;}
+.cc-title{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:0.65rem;line-height:1.3;}
+.cc-body{font-size:0.85rem;color:var(--text-mid);line-height:1.8;font-weight:300;}
+
+/* METHODOLOGY */
+.method-section{padding:7rem 5rem;background:var(--white);}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:4rem;}
+.method-block{padding:2.5rem;border:1px solid var(--border-lt);}
+.method-num{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bearing);margin-bottom:1rem;}
+.method-title{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:0.75rem;}
+.method-body{font-size:0.88rem;color:var(--text-mid);line-height:1.85;font-weight:300;}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2rem;cursor:pointer;border:none;transition:all 0.25s ease;}
+.btn-dark{background:var(--ink);color:var(--cream);}
+.btn-dark:hover{background:var(--storm);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--cream);}
+
+footer{background:var(--ink);padding:4.5rem 5rem 3.5rem;color:rgba(255,255,255,0.45);}
+.footer-grid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.1);}
+.fl{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;}
+.fl span{color:var(--bearing);}
+.fn{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;}
+.fn a{font-size:0.7rem;font-weight:400;color:rgba(255,255,255,0.45);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+.fn a:hover{color:var(--bearing-lt);}
+.fc{padding-top:2rem;text-align:center;font-size:0.7rem;letter-spacing:0.08em;}
+.fd{margin-top:2rem;font-size:0.75rem;line-height:1.8;max-width:800px;margin-left:auto;margin-right:auto;text-align:center;}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" stroke="#C08B20" stroke-width="1.5" fill="none"/>
+      <line x1="20" y1="4" x2="20" y2="12" stroke="#C08B20" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="2" fill="#C08B20"/>
+    </svg>
+    <span class="nav-logo-text">Meridian</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="contact.html" class="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="product-hero">
+  <div class="hero-left">
+    <a href="institute.html" class="hero-back">← Research & Publications</a>
+    <div class="hero-product-label">Research Methodology</div>
+    <h1 class="hero-name">Wargames</h1>
+    <p class="hero-tagline">Where plans meet pressure.</p>
+    <div class="hero-status">
+      <div class="pip-dev"></div>
+      <span class="hero-status-text">Proof of Concept</span>
+    </div>
+  </div>
+  
+  <div class="hero-right">
+    <div class="exercise-display">
+      <div class="exercise-item">
+        <div class="exercise-label">Turn 1 Decision Point</div>
+        <div class="exercise-title">Do you enforce medical screening at entry points, accept refugees unconditionally, or defer to host-nation authority?</div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-label">Dashboard Indicator</div>
+        <div class="exercise-title">Public Health Risk: Rising · Host-Nation Trust: Stable · Readiness: Moderate</div>
+      </div>
+      <div class="exercise-item">
+        <div class="exercise-label">White Cell Adjudication</div>
+        <div class="exercise-title">Your decision prioritizes force protection but strains host-nation coordination. Second-order effects emerging...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="overview-section">
+  <div class="reveal">
+    <span class="eyebrow">What It Is</span>
+    <h2 class="overview-title">Decision rehearsal<br><em>for institutional risk.</em></h2>
+  </div>
+  <div class="overview-body reveal d1">
+    <p class="overview-lead">Structured, evidence-grounded crisis simulations that help leaders stress-test plans, expose hidden dependencies, and rehearse hard tradeoffs before real-world pressure makes those lessons irreversible.</p>
+    <p>Wargames is a multi-modal AI methodology for producing tabletop exercises and crisis simulations for military, public health, emergency management, and institutional preparedness teams. Each exercise begins with a realistic story seed and is developed through a disciplined production pipeline: open-source evidence collection, scholarly critique, production control, scenario design, simulation, adjudication, after-action review, strategic narrative, and final corrective action package.</p>
+    <p><strong>The output is not a prediction. It is a clearer understanding of what your organization controls, what it depends on, where trust breaks, and what must be fixed before the next crisis.</strong></p>
+    <p>Published wargame scenarios and strategic narratives will appear on the forthcoming <strong>Wargames by Meridian</strong> Substack in 2026.</p>
+  </div>
+</section>
+
+<section class="customers-section">
+  <div class="reveal">
+    <span class="eyebrow">Target Customers</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;">Organizations that cannot afford<br><em style="font-style:italic;color:var(--bearing);">to discover failure points during the emergency.</em></h2>
+  </div>
+  <div class="customers-grid">
+    <div class="customer-card reveal d1">
+      <div class="cc-label">Defense & Medical</div>
+      <div class="cc-title">Military Hospitals & Commands</div>
+      <div class="cc-body">Test patient flow, public-health emergency authority, staff endurance, MEDEVAC coordination, and host-nation relationships under pressure.</div>
+    </div>
+    <div class="customer-card reveal d2">
+      <div class="cc-label">Operational Planning</div>
+      <div class="cc-title">Combatant Commands</div>
+      <div class="cc-body">Explore operational readiness under logistics, health, information, and partner-nation stress before real-world commitments.</div>
+    </div>
+    <div class="customer-card reveal d3">
+      <div class="cc-label">Public Health</div>
+      <div class="cc-title">Health Agencies</div>
+      <div class="cc-body">Rehearse outbreak response, risk communication, medical surge, and interagency friction with evidence-grounded scenarios.</div>
+    </div>
+    <div class="customer-card reveal d1">
+      <div class="cc-label">Emergency Management</div>
+      <div class="cc-title">State & Local EM Offices</div>
+      <div class="cc-body">Build HSEEP-aligned tabletop exercises with stronger analytic outputs and actionable corrective action plans.</div>
+    </div>
+    <div class="customer-card reveal d2">
+      <div class="cc-label">NGOs & Humanitarian</div>
+      <div class="cc-title">Aid Organizations</div>
+      <div class="cc-body">Test coordination under displacement, disease, trust collapse, misinformation, and resource scarcity.</div>
+    </div>
+    <div class="customer-card reveal d3">
+      <div class="cc-label">Critical Systems</div>
+      <div class="cc-title">Infrastructure Operators</div>
+      <div class="cc-body">Rehearse cascading failures, public trust erosion, workforce degradation, and supply-chain disruption.</div>
+    </div>
+  </div>
+</section>
+
+<section class="method-section">
+  <div class="reveal">
+    <span class="eyebrow">Production Workflow</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;">Multi-model MOP:<br><em style="font-style:italic;color:var(--bearing);">producer-owned, AI-supported.</em></h2>
+    <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.9;font-weight:300;max-width:720px;">The Wargames Method of Production (MOP) v2.0 defines a repeatable, evidence-preserving workflow where each AI model functions as a staff role — data collection, scholarly framing, production control, scenario architecture, adjudication logic — while the human producer owns story concept, final judgment, realism checks, and approval.</p>
+  </div>
+  <div class="method-grid">
+    <div class="method-block reveal d1">
+      <div class="method-num">Step 01</div>
+      <div class="method-title">Story Seed</div>
+      <div class="method-body">Human producer writes the one-page story concept: theater, timeframe, operational context, primary crisis, secondary complications, main actors, readiness concerns, public health pathways, host-nation dynamics, information environment, and core decision question.</div>
+    </div>
+    <div class="method-block reveal d2">
+      <div class="method-num">Step 02</div>
+      <div class="method-title">Evidence Collection</div>
+      <div class="method-body">Grok functions as open-source evidence collector: public health data, regional context, military readiness relevance, medical system constraints, host-nation dynamics, logistics concerns, historical analogues, and information environment risks.</div>
+    </div>
+    <div class="method-block reveal d3">
+      <div class="method-num">Step 03</div>
+      <div class="method-title">Scholarly Framing</div>
+      <div class="method-body">Claude functions as PhD-level research partner: refines problem statement, develops theory of readiness degradation, assesses plausibility, identifies overclaims, preserves evidence carryover, and provides scenario constraints and caveats.</div>
+    </div>
+    <div class="method-block reveal d4">
+      <div class="method-num">Step 04</div>
+      <div class="method-title">Production Control</div>
+      <div class="method-body">Gemini functions as chief of staff: verifies inputs, tracks source continuity, identifies missing citations and weak assumptions, prepares handoff requirements for scenario build, and maintains version control.</div>
+    </div>
+    <div class="method-block reveal d1">
+      <div class="method-num">Step 05</div>
+      <div class="method-title">Scenario Build</div>
+      <div class="method-body">ChatGPT functions as scenario architect: converts story, evidence, theory, and production control into runnable scenario package with six-turn game structure, posture-based decision design, indicator dashboard, White Cell adjudication guide, and evidence annex.</div>
+    </div>
+    <div class="method-block reveal d2">
+      <div class="method-num">Step 06</div>
+      <div class="method-title">Simulation & AAR</div>
+      <div class="method-body">ChatGPT supports live simulation, adjudicates consequences across readiness, logistics, public health, information environment, host-nation trust, and staff endurance. Produces initial AAR synthesis with evidence-linked findings.</div>
+    </div>
+    <div class="method-block reveal d3">
+      <div class="method-num">Step 07</div>
+      <div class="method-title">Strategic Narrative</div>
+      <div class="method-body">Claude writes strategic narrative separating factual findings from interpretation, connecting exercise outcomes to broader institutional lessons, and identifying surveillance priorities and follow-on exercise recommendations.</div>
+    </div>
+    <div class="method-block reveal d4">
+      <div class="method-num">Step 08</div>
+      <div class="method-title">Quality Critique & Final Product</div>
+      <div class="method-body">Claude provides quality critique on methodology, evidence preservation, and narrative clarity. ChatGPT produces final AAR, commander summary, source register, evidence-to-assumption map, and corrective action plan. Human producer gives final approval.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <a href="index.html" class="fl">Meridian<span>.</span></a>
+    <ul class="fn">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="institute.html">Institute</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="doctrine.html">Doctrine</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <div class="fc">© 2026 Meridian<br>All rights reserved</div>
+  <div class="fd">
+    Meridian is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('navbar');
+  n.classList.toggle('scrolled',window.scrollY>50);
+});
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+
+</body>
+</html>

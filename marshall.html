@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marshall — Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C1A24;--storm:#1A3048;--bearing:#C08B20;--bearing-lt:#DBA835;--cream:#F3EDE2;--sage:#2E5240;--sage-lt:#4E8A6A;--text:#18282E;--text-mid:#486070;--text-light:#88A0AE;--white:#FDFAF4;--border:#D8D0C0;--border-lt:#EAE3D6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.65;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5rem;background:rgba(243,237,226,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);transition:box-shadow 0.3s ease;}
+nav.scrolled{box-shadow:0 2px 32px rgba(12,26,36,0.08);}
+.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo-text{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:0.14em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:var(--text-mid);text-decoration:none;letter-spacing:0.16em;text-transform:uppercase;padding:0.5rem 1.2rem;display:block;transition:color 0.2s;position:relative;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a.active{color:var(--bearing);}
+.nav-links a.active::after{content:'';position:absolute;bottom:0;left:1.2rem;right:1.2rem;height:1px;background:var(--bearing);}
+.nav-contact{background:var(--ink)!important;color:var(--cream)!important;}
+.nav-contact:hover{background:var(--storm)!important;}
+.nav-contact::after{display:none!important;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.85rem;display:block;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* HERO */
+.product-hero{background:var(--ink);min-height:65vh;display:grid;grid-template-columns:1fr 1fr;padding-top:5rem;position:relative;overflow:hidden;}
+.hero-left{padding:7rem 4rem 6rem 5rem;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;}
+.hero-back{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;margin-bottom:2rem;transition:color 0.2s;opacity:0;animation:fadeUp 0.5s ease 0.1s forwards;}
+.hero-back:hover{color:var(--bearing-lt);}
+.hero-product-label{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--bearing-lt);margin-bottom:1rem;opacity:0;animation:fadeUp 0.6s ease 0.2s forwards;}
+.hero-name{font-family:'Libre Baskerville',serif;font-size:clamp(3.5rem,7vw,6.5rem);font-weight:700;color:var(--white);line-height:0.95;letter-spacing:-0.02em;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s ease 0.35s forwards;}
+.hero-tagline{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-style:italic;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:2.5rem;max-width:440px;opacity:0;animation:fadeUp 0.6s ease 0.5s forwards;}
+.hero-status{display:flex;align-items:center;gap:0.6rem;opacity:0;animation:fadeUp 0.6s ease 0.65s forwards;}
+.pip-dev{width:8px;height:8px;border-radius:50%;background:var(--bearing);flex-shrink:0;}
+.pip-live{width:8px;height:8px;border-radius:50%;background:var(--sage-lt);flex-shrink:0;animation:pip-pulse 2.5s infinite;}
+@keyframes pip-pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.hero-status-text{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 6rem 3rem;opacity:0;animation:fadeIn 1s ease 0.7s forwards;}
+
+/* Country score display */
+.country-display{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);padding:2rem;position:relative;}
+.country-display::before{content:'Sample Output &mdash; Simulated';position:absolute;top:-0.6rem;left:1.5rem;background:var(--ink);padding:0 0.75rem;font-family:'Space Mono',monospace;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.country-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.country-name{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:var(--white);}
+.country-overall{text-align:right;}
+.country-score-num{font-family:'Libre Baskerville',serif;font-size:2.5rem;font-weight:700;color:var(--bearing-lt);line-height:1;}
+.country-score-lbl{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.country-dims{display:flex;flex-direction:column;gap:0.6rem;}
+.cdim{display:grid;grid-template-columns:1fr 80px 36px;gap:0.75rem;align-items:center;}
+.cdim-label{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.cdim-bar{height:2px;background:rgba(255,255,255,0.08);border-radius:1px;overflow:hidden;}
+.cdim-fill{height:100%;background:var(--bearing-lt);}
+.cdim-score{font-family:'Space Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.45);text-align:right;}
+.country-trend{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06);font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:rgba(255,255,255,0.25);}
+
+/* OVERVIEW */
+.overview-section{padding:7rem 5rem;background:var(--white);display:grid;grid-template-columns:1fr 1.1fr;gap:7rem;align-items:start;}
+.overview-lead{font-family:'Libre Baskerville',serif;font-size:1.35rem;font-style:italic;color:var(--ink);line-height:1.6;border-left:2px solid var(--bearing);padding-left:1.75rem;margin-bottom:2rem;}
+.overview-body p{font-size:0.95rem;color:var(--text-mid);line-height:1.9;font-weight:300;margin-bottom:1.1rem;}
+.overview-body p strong{color:var(--text);font-weight:500;}
+.overview-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1.5rem;}
+.overview-title em{font-style:italic;color:var(--bearing);}
+
+/* DIMENSIONS */
+.dims-section{padding:7rem 5rem;background:var(--cream);}
+.dims-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.dim-card{background:var(--white);padding:2.5rem;border-bottom:3px solid transparent;transition:all 0.3s ease;}
+.dim-card:hover{border-bottom-color:var(--bearing);transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,36,0.08);}
+.dim-label{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.75rem;}
+.dim-title{font-family:'Libre Baskerville',serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem;line-height:1.25;}
+.dim-body{font-size:0.85rem;color:var(--text-mid);line-height:1.8;font-weight:300;}
+
+/* USERS */
+.users-section{padding:7rem 5rem;background:var(--white);}
+.users-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:4rem;}
+.user-card{padding:2.5rem;border:1px solid var(--border-lt);transition:all 0.3s ease;}
+.user-card:hover{border-color:var(--bearing);}
+.user-type{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.75rem;}
+.user-title{font-family:'Libre Baskerville',serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem;}
+.user-body{font-size:0.85rem;color:var(--text-mid);line-height:1.8;font-weight:300;}
+
+/* NAMESAKE */
+.namesake-section{padding:7rem 5rem;background:var(--ink);}
+.namesake-section .eyebrow{color:var(--bearing-lt);}
+.namesake-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:3.5rem;}
+.namesake-quote{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-style:italic;color:rgba(255,255,255,0.75);line-height:1.55;padding-left:2rem;border-left:2px solid var(--bearing);}
+.namesake-cite{margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--bearing-lt);}
+.namesake-body p{font-size:0.92rem;color:rgba(255,255,255,0.45);line-height:1.9;font-weight:300;margin-bottom:1rem;}
+.namesake-body p strong{color:rgba(255,255,255,0.7);font-weight:500;}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2rem;cursor:pointer;border:none;transition:all 0.25s ease;}
+.btn-dark{background:var(--ink);color:var(--cream);}
+.btn-dark:hover{background:var(--storm);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--cream);}
+
+.other-section{padding:5rem 5rem 7rem;background:var(--cream);}
+.other-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.other-card{padding:2.5rem;border:1px solid var(--border-lt);text-decoration:none;display:block;transition:all 0.3s ease;}
+.other-card:hover{border-color:var(--bearing);transform:translateY(-3px);}
+.other-tag{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--bearing);margin-bottom:0.75rem;}
+.other-name{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;}
+.other-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.7;font-weight:300;}
+
+.site-footer{background:var(--ink);padding:2.5rem 5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;border-top:1px solid rgba(255,255,255,0.05);}
+.fl{font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;}
+.fl span{color:var(--bearing);}
+.fn{display:flex;gap:1.75rem;list-style:none;}
+.fn a{font-size:0.68rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:color 0.2s;font-family:'Outfit',sans-serif;}
+.fn a:hover{color:var(--bearing-lt);}
+.fc{text-align:right;font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;color:rgba(255,255,255,0.15);line-height:1.6;}
+
+@media(max-width:960px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.product-hero{grid-template-columns:1fr;}.hero-left{padding:8rem 1.5rem 3rem;}.hero-right{padding:3rem 1.5rem;}.overview-section,.dims-section,.users-section,.namesake-section,.other-section{padding-left:1.5rem!important;padding-right:1.5rem!important;}.overview-section,.namesake-grid{grid-template-columns:1fr;gap:3rem;}.dims-grid,.users-grid,.other-grid{grid-template-columns:1fr;}.site-footer{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}.fc{text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="12.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="14" y1="1.5" x2="14" y2="26.5" stroke="#C08B20" stroke-width="1"/>
+      <line x1="1.5" y1="14" x2="26.5" y2="14" stroke="#C08B20" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <circle cx="14" cy="14" r="2" fill="#C08B20"/>
+    </svg>
+    <span class="nav-logo-text">Meridian</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="contact.html" class="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="product-hero">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 60%,rgba(27,48,72,0.6) 0%,transparent 70%);z-index:1;pointer-events:none;"></div>
+  <div class="hero-left">
+    <a href="projects.html" class="hero-back">&#8592; All Projects</a>
+    <div class="hero-product-label">Meridian &middot; Country Risk Intelligence</div>
+    <h1 class="hero-name">Marshall</h1>
+    <p class="hero-tagline">A living picture of where global risk is concentrating &mdash; updated continuously, built for the people who have to act on it.</p>
+    <div class="hero-status">
+      <div class="pip-live"></div>
+      <span class="hero-status-text">Active &middot; Beta &middot; WEF 33 Global Risk Categories</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="position:relative;z-index:2;">
+      <div class="country-display">
+        <div class="country-header">
+          <div>
+            <div class="country-name">Mali</div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-top:0.25rem;">West Africa &middot; Updated 6h ago</div>
+          </div>
+          <div class="country-overall">
+            <div class="country-score-num">71</div>
+            <div class="country-score-lbl">Overall Risk</div>
+          </div>
+        </div>
+        <div class="country-dims">
+          <div class="cdim">
+            <span class="cdim-label">State Fragility</span>
+            <div class="cdim-bar"><div class="cdim-fill" style="width:88%;"></div></div>
+            <span class="cdim-score">88</span>
+          </div>
+          <div class="cdim">
+            <span class="cdim-label">Infectious Disease</span>
+            <div class="cdim-bar"><div class="cdim-fill" style="width:74%;"></div></div>
+            <span class="cdim-score">74</span>
+          </div>
+          <div class="cdim">
+            <span class="cdim-label">Armed Conflict</span>
+            <div class="cdim-bar"><div class="cdim-fill" style="width:82%;"></div></div>
+            <span class="cdim-score">82</span>
+          </div>
+          <div class="cdim">
+            <span class="cdim-label">Food Security</span>
+            <div class="cdim-bar"><div class="cdim-fill" style="width:79%;"></div></div>
+            <span class="cdim-score">79</span>
+          </div>
+          <div class="cdim">
+            <span class="cdim-label">Displacement</span>
+            <div class="cdim-bar"><div class="cdim-fill" style="width:68%;"></div></div>
+            <span class="cdim-score">68</span>
+          </div>
+        </div>
+        <div class="country-trend">Trend: &#8593; +4pts 30d &middot; State Fragility accelerating &middot; 3 active alerts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview-section">
+  <div class="reveal">
+    <span class="eyebrow">Overview</span>
+    <p class="overview-lead">The WEF Global Risks Report is published once a year. Global risk does not pause between editions. Marshall doesn't either.</p>
+    <a href="contact.html" class="btn btn-dark">Get Early Access</a>
+  </div>
+  <div class="overview-body reveal d1">
+    <h2 class="overview-title">Risk intelligence that<br><em>moves with the world.</em></h2>
+    <p>Marshall is a continuously updated country risk scoring system that assesses national vulnerability across a structured subset of the WEF's 33 global risk categories. Economic instability, state fragility, infectious disease burden, food insecurity, armed conflict exposure, displacement pressure, and institutional resilience &mdash; scored, weighted, and updated as conditions change.</p>
+    <p>The WEF Global Risks Report is the best annual snapshot available. <strong>Marshall makes it a living document.</strong> When a coup attempt fails in a monitored country, Marshall's political stability score updates within hours. When a regional disease cluster appears in Snow's feed, it flows into Marshall's infectious disease dimension. When sanctions regimes shift, the economic vulnerability scores recalibrate.</p>
+    <p>Built for the people who actually have to make decisions under uncertainty &mdash; <strong>not the people who write reports about decisions</strong>, but the policy makers, NGO directors, economists, researchers, and institutional leaders who need to know where risk is concentrating and why, right now.</p>
+  </div>
+</section>
+
+<!-- RISK DIMENSIONS -->
+<section class="dims-section">
+  <div class="reveal">
+    <span class="eyebrow">Risk Dimensions</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">Calibrated across<br><em style="font-style:italic;color:var(--bearing);">five domains.</em></h2>
+  </div>
+  <div class="dims-grid">
+    <div class="dim-card reveal d1">
+      <div class="dim-label">Geopolitical</div>
+      <div class="dim-title">State Fragility &amp; Conflict Exposure</div>
+      <div class="dim-body">Governance quality, institutional resilience, armed conflict proximity, territorial control, and alliance stability. Draws on political risk indicators, conflict databases, and real-time reporting from Snow.</div>
+    </div>
+    <div class="dim-card reveal d2">
+      <div class="dim-label">Societal</div>
+      <div class="dim-title">Infectious Disease &amp; Humanitarian</div>
+      <div class="dim-body">Disease burden, healthcare system capacity, displacement pressure, food insecurity, and access to basic services. Integrates Snow's threat detection feed for leading-indicator updates.</div>
+    </div>
+    <div class="dim-card reveal d3">
+      <div class="dim-label">Economic</div>
+      <div class="dim-title">Financial Vulnerability &amp; Trade Exposure</div>
+      <div class="dim-body">Debt sustainability, currency stability, trade dependency, sanctions exposure, supply chain fragility, and access to capital markets. Updated from financial data sources and economic reporting.</div>
+    </div>
+    <div class="dim-card reveal d1">
+      <div class="dim-label">Environmental</div>
+      <div class="dim-title">Climate &amp; Natural Resource Risk</div>
+      <div class="dim-body">Climate vulnerability, water and food security trends, natural disaster exposure, and resource dependency. Draws on environmental monitoring data and agricultural indicators.</div>
+    </div>
+    <div class="dim-card reveal d2">
+      <div class="dim-label">Technological</div>
+      <div class="dim-title">Cyber Exposure &amp; AI Governance</div>
+      <div class="dim-body">Critical infrastructure vulnerability, cyber incident history, digital governance capacity, and exposure to AI-enabled influence operations and misinformation ecosystems.</div>
+    </div>
+    <div class="dim-card reveal d3">
+      <div class="dim-label">Institutional</div>
+      <div class="dim-title">Epistemic &amp; Information Environment</div>
+      <div class="dim-body">Media freedom, information quality, disinformation vulnerability, and institutional trust. Draws on Cronkite domain trust data for information environment assessment alongside traditional press freedom indices.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="users-section">
+  <div class="reveal">
+    <span class="eyebrow">Built For</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;">Decision-makers who<br><em style="font-style:italic;color:var(--bearing);">can't wait.</em></h2>
+  </div>
+  <div class="users-grid">
+    <div class="user-card reveal d1">
+      <div class="user-type">Policy &amp; Government</div>
+      <div class="user-title">Policy Makers &amp; Diplomatic Staff</div>
+      <div class="user-body">Real-time country risk context for bilateral and multilateral engagement decisions, aid allocation, and sanctions assessment. Marshall provides the living intelligence layer that point-in-time reports cannot.</div>
+    </div>
+    <div class="user-card reveal d2">
+      <div class="user-type">Humanitarian</div>
+      <div class="user-title">NGOs &amp; International Organizations</div>
+      <div class="user-body">Pre-positioning intelligence for humanitarian response &mdash; understanding where risk is concentrating before crises mature, enabling earlier preparation and more effective resource allocation.</div>
+    </div>
+    <div class="user-card reveal d1">
+      <div class="user-type">Research &amp; Analysis</div>
+      <div class="user-title">Researchers &amp; Economists</div>
+      <div class="user-body">Longitudinal country risk data for academic research, economic modeling, and policy analysis. Structured, documented methodology with transparent data sourcing for citation and replication.</div>
+    </div>
+    <div class="user-card reveal d2">
+      <div class="user-type">Defense &amp; Security</div>
+      <div class="user-title">Defense Planners &amp; Security Analysts</div>
+      <div class="user-body">Open-source country risk intelligence for force protection, operational planning, and threat environment assessment &mdash; all from unclassified, documentable sources with transparent methodology.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAMESAKE -->
+<section class="namesake-section">
+  <span class="eyebrow reveal">Named For</span>
+  <div class="namesake-grid">
+    <div class="reveal">
+      <p class="namesake-quote">"Our policy is directed not against any country or doctrine but against hunger, poverty, desperation, and chaos."</p>
+      <p class="namesake-cite">George C. Marshall, Harvard Commencement Address, 1947</p>
+    </div>
+    <div class="namesake-body reveal d1">
+      <p>George Marshall served as US Army Chief of Staff through World War II, then as Secretary of State under Truman. In 1947, he proposed what became the European Recovery Program &mdash; the Marshall Plan &mdash; which directed $13 billion in American aid toward rebuilding Western Europe's devastated economies.</p>
+      <p>The Marshall Plan worked not because of its generosity but because of its <strong>analytical rigor</strong>. Before disbursing aid, Marshall's State Department assessed which countries needed what, in what sequence, with what institutional conditions attached. It was risk intelligence applied to reconstruction at continental scale.</p>
+      <p>Marshall the product is named for that tradition: <strong>intelligence in service of resilience</strong>. Not threat assessment for its own sake, but risk understanding oriented toward the question of what to do about it and where to direct resources to reduce human suffering most effectively.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- MARSHALL DATABASE CTA -->
+<section style="padding:6rem 5rem;background:var(--ink);text-align:center;">
+  <div class="reveal">
+    <span class="eyebrow" style="color:var(--bearing-lt);">Now Available</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--white);line-height:1.15;margin-bottom:1.25rem;">
+      217 country profiles.<br>
+      <em style="font-style:italic;color:var(--bearing-lt);">One living database.</em>
+    </h2>
+    <p style="font-size:0.95rem;color:rgba(255,255,255,0.45);line-height:1.9;font-weight:300;max-width:560px;margin:0 auto 2.5rem;">
+      The Marshall Country Resilience Database scores 217 countries across five domains —
+      Societal, Economic, Geopolitical, Technological, and Environmental — anchored to the
+      WEF Global Risks Framework. Each profile includes raw indicator data, normalized scores,
+      domain interpretations, and sensitivity analysis.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="marshall/index.html" class="btn btn-bearing" style="background:var(--bearing);color:var(--ink);padding:1rem 2.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;transition:all 0.25s ease;">
+        Explore Country Profiles
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#methodology" class="btn btn-outline" style="background:transparent;color:rgba(255,255,255,0.6);border:1.5px solid rgba(255,255,255,0.2);padding:1rem 2.5rem;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;transition:all 0.25s ease;">
+        Read the Methodology
+      </a>
+    </div>
+    <div style="margin-top:3rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--bearing-lt);">217</div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.25rem;">Countries</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--bearing-lt);">73</div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.25rem;">Indicators</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--bearing-lt);">5</div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.25rem;">Domains</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--bearing-lt);">33</div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:0.25rem;">WEF Subdomains</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="other-section">
+  <div class="reveal">
+    <span class="eyebrow">Also from Meridian</span>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--ink);line-height:1.15;">The <em style="font-style:italic;color:var(--bearing);">full portfolio.</em></h2>
+  </div>
+  <div class="other-grid">
+    <a href="cronkite.html" class="other-card reveal d1">
+      <div class="other-tag">Epistemic Infrastructure</div>
+      <div class="other-name">Cronkite</div>
+      <div class="other-desc">Real-time epistemic scoring for any web content. Five-model AI ensemble. Crowdsourced domain trust database. The ambient immune system the information environment never had.</div>
+    </a>
+    <a href="snow.html" class="other-card reveal d2">
+      <div class="other-tag">Open-Source Threat Surveillance</div>
+      <div class="other-name">Snow</div>
+      <div class="other-desc">AI-driven monitoring of global news and media to detect infectious disease outbreaks, CBRN incidents, and humanitarian crises before institutional response becomes reactive.</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="index.html" class="fl">Meridian<span>.</span></a>
+  <ul class="fn">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="institute.html">Institute</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="fc">&#169; 2026 Meridian Technologies<br>All rights reserved</div>
+</footer>
+
+<div style="background:var(--ink);padding:1.5rem 5rem;border-top:1px solid rgba(255,255,255,0.05);">
+  <p style="font-family:'Space Mono',monospace;font-size:0.55rem;line-height:1.8;letter-spacing:0.04em;color:rgba(255,255,255,0.32);max-width:1100px;">
+    Meridian Technologies is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </p>
+</div>
+
+<div style="background:var(--ink);padding:1.5rem 5rem;border-top:1px solid rgba(255,255,255,0.05);">
+  <p style="font-family:'Space Mono',monospace;font-size:0.55rem;line-height:1.8;letter-spacing:0.04em;color:rgba(255,255,255,0.32);max-width:1100px;">
+    Meridian Technologies is the independent research and applied-technology project of Mark Greenhalgh. Views, analysis, and materials published under the Meridian name are his own and do not represent the position of the U.S. Department of Defense, the Department of the Army, or any U.S. government agency or component. Meridian operates independently of his official duties.
+  </p>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>30);});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
